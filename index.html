@@ -634,7 +634,7 @@
 
     function buildYearOptions(rows) {
       const years = [...new Set(rows.map((r) => r.date.getUTCFullYear()))].sort((a, b) => b - a);
-      const nowYear = new Date().getUTCFullYear();
+      const nowYear = 2026;
       if (!years.includes(nowYear)) years.unshift(nowYear);
       state.years = years;
       if (!years.length) {
@@ -898,7 +898,7 @@
     }
 
     async function fetchRecentRows() {
-      const year = new Date().getUTCFullYear();
+      const year = 2026;
       const months = await fetchRecentMonths(year);
       const mergedRows = new Map();
 
